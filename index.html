@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Pergunta muito importante</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+overflow:hidden;
+}
+
+.container{
+text-align:center;
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+h1{
+margin-bottom:30px;
+}
+
+button{
+border:none;
+padding:15px 30px;
+font-size:20px;
+border-radius:12px;
+cursor:pointer;
+transition:0.3s;
+}
+
+#sim{
+background:#28c76f;
+color:white;
+}
+
+#nao{
+background:#ea5455;
+color:white;
+position:absolute;
+}
+
+.final{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-size:40px;
+color:white;
+text-align:center;
+}
+
+.heart{
+position:absolute;
+color:red;
+font-size:20px;
+animation:cair linear forwards;
+}
+
+@keyframes cair{
+from{
+transform:translateY(-10vh);
+opacity:1;
+}
+to{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="pergunta">
+
+<h1 id="texto">	Quer madrinha do seu incrivel irmão? 🤘</h1>
+
+<button id="sim">Sim</button>
+<button id="nao">Não</button>
+
+</div>
+
+<div class="final" id="final">
+
+<h1>Sabia 😎</h1>
+<p>Parabéns por ser madrinha do seu irmão muito maneiro</p>
+
+</div>
+
+<script>
+
+let sim = document.getElementById("sim")
+let nao = document.getElementById("nao")
+let texto = document.getElementById("texto")
+
+let escalaSim = 1
+let escalaNao = 1
+
+let frases = [
+"Tem certeza? 🤨",
+"Pensa bem... ",
+"Olha o botão sim ali 👀",
+"Última chance... 😬",
+"Sério msm? "
+]
+
+let contador = 0
+
+// botão não foge
+nao.addEventListener("mouseover", ()=>{
+
+let largura = window.innerWidth - 100
+let altura = window.innerHeight - 100
+
+let x = Math.random() * largura
+let y = Math.random() * altura
+
+nao.style.left = x + "px"
+nao.style.top = y + "px"
+
+// botão sim cresce
+escalaSim += 0.2
+sim.style.transform = "scale(" + escalaSim + ")"
+
+// botão nao diminui
+escalaNao -= 0.05
+nao.style.transform = "scale(" + escalaNao + ")"
+
+// muda frase
+texto.innerText = frases[contador % frases.length]
+contador++
+
+})
+
+// clicar sim
+sim.addEventListener("click", ()=>{
+
+document.getElementById("pergunta").style.display="none"
+document.getElementById("final").style.display="flex"
+
+setInterval(criarCoracao,200)
+
+})
+
+function criarCoracao(){
+
+let heart = document.createElement("div")
+heart.classList.add("heart")
+
+heart.innerHTML="🤟"
+
+heart.style.left=Math.random()*100+"vw"
+heart.style.fontSize=(Math.random()*30+10)+"px"
+heart.style.animationDuration=(Math.random()*3+2)+"s"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+
+heart.remove()
+
+},5000)
+
+}
+
+</script>
+
+</body>
+</html>
